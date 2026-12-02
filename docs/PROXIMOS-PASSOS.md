@@ -1,6 +1,6 @@
 # Próximos passos técnicos
 
-O setup (monorepo, banco, autenticação e seed) está pronto. Daqui em diante é construir os módulos, na ordem definida com a cliente.
+> **Documento histórico.** Este foi o roteiro técnico usado para construir os módulos, na ordem definida com a cliente. Todos os módulos abaixo já estão implementados e no ar; o estado atual está no [README](../README.md) e nos [requisitos](REQUISITOS.md).
 
 ---
 

@@ -4,14 +4,15 @@ Sistema de gestão para a **Delícia Doces**, confeitaria com mais de 20 anos de
 
 Projeto acadêmico da disciplina de **Fábrica de Software**.
 
-> **Status: setup concluído, módulos a construir.** O levantamento de requisitos com a cliente (Dalila) foi feito em 14/09 e o modelo de dados já reflete as respostas dela. O que existe hoje é a base: monorepo, banco, autenticação e seed. Os módulos de caixa, estoque, produção e dashboard ainda não foram implementados.
+> **Status: em produção.** O levantamento de requisitos com a cliente (Dalila) foi feito em 14/09/2026. Os módulos de caixa, estoque, produção, kardex, fechamento do dia, resumo semanal e equipe estão implementados, testados e no ar (Vercel + Supabase).
 
 ---
 
 ## Sumário
 
 - [Módulos do sistema](#módulos-do-sistema)
-- [Estratégia de entrega](#estratégia-de-entrega)
+- [O que a cliente definiu](#o-que-a-cliente-definiu)
+- [Ordem de construção](#ordem-de-construção)
 - [Stack](#stack)
 - [Estrutura de pastas](#estrutura-de-pastas)
 - [Como rodar localmente](#como-rodar-localmente)
@@ -19,6 +20,7 @@ Projeto acadêmico da disciplina de **Fábrica de Software**.
 - [Modelo de dados](#modelo-de-dados)
 - [Autenticação](#autenticação)
 - [Padrões de código](#padrões-de-código)
+- [Documentação](#documentação)
 - [Próximos passos](#próximos-passos)
 
 ---
@@ -286,7 +288,7 @@ Vercel  ├── frontend (arquivos estáticos)
 Detalhes que valem entender:
 
 - **Frontend e backend saem do mesmo endereço.** O navegador chama `/api/...` na própria origem, e por isso não existe configuração de CORS para dar errado em produção.
-- **Na Vercel não há servidor ligado o tempo todo.** Cada requisição acorda uma função, que morre logo depois. Por isso o backend separa `app.js` (monta o Express) de `server.js` (chama `listen`): em produção só o primeiro é usado, pelo arquivo `api/[...rota].mjs`.
+- **Na Vercel não há servidor ligado o tempo todo.** Cada requisição acorda uma função, que morre logo depois. Por isso o backend separa `app.js` (monta o Express) de `server.js` (chama `listen`): em produção só o primeiro é usado, pelo arquivo `api/index.mjs`, que recebe todo `/api/*` por um rewrite no `vercel.json`.
 - **A conexão com o banco passa pelo pooler do Supabase** (porta 6543). Como cada requisição pode acordar uma função nova, sem pooler o Postgres esgotaria o limite de conexões. As migrations usam a conexão direta (5432), porque o pooler não aguenta comandos de DDL.
 
 O passo a passo de publicar está em [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -318,7 +320,7 @@ Rodando na **raiz** do projeto:
 npm test
 ```
 
-191 testes cobrindo onde um erro corrompe dado em vez de só quebrar tela: direção das movimentações, transação, estorno na edição de venda, custo médio, ficha técnica opcional, a separação entre lucro e saldo de caixa — e as permissões e as travas de segurança, testadas pela API de verdade.
+231 testes cobrindo onde um erro corrompe dado em vez de só quebrar tela: direção das movimentações, transação, estorno na edição de venda, custo médio, ficha técnica opcional, a separação entre lucro e saldo de caixa — e as permissões e as travas de segurança, testadas pela API de verdade.
 
 Rodam contra um **PostgreSQL de verdade**, não contra simulação. O que está sendo verificado é justamente o comportamento transacional — saldo e razão mudando juntos — e um banco falso apenas confirmaria a nossa suposição em vez do comportamento real.
 
@@ -374,7 +376,7 @@ O fluxo é o padrão JWT:
 3. O frontend guarda o token e o envia em toda requisição no header `Authorization: Bearer <token>`.
 4. O middleware `autenticar` valida o token e popula `req.usuario`.
 
-### Endpoints já disponíveis
+### Endpoints de acesso e equipe
 
 | Método  | Rota                             | Acesso               | Descrição                                  |
 | ------- | -------------------------------- | -------------------- | ------------------------------------------ |
@@ -382,6 +384,7 @@ O fluxo é o padrão JWT:
 | `POST`  | `/api/auth/login`                | Público              | Autentica e devolve o token                |
 | `GET`   | `/api/auth/eu`                   | Autenticado          | Dados do usuário logado                    |
 | `PATCH` | `/api/auth/senha`                | Autenticado          | Troca a própria senha                      |
+| `PATCH` | `/api/auth/perfil`               | Autenticado          | Muda o próprio nome e e-mail               |
 | `GET`   | `/api/usuarios`                  | Apenas `ADMIN`       | Lista a equipe                             |
 | `POST`  | `/api/usuarios`                  | Apenas `ADMIN`       | Adiciona alguém à equipe                   |
 | `PATCH` | `/api/usuarios/:id`              | Apenas `ADMIN`       | Muda nome, papel ou acesso                 |
@@ -424,13 +427,12 @@ Para o código do grupo ficar coeso:
 
 ### Sobre `npm audit`
 
-O `npm audit` aponta alertas nas dependências **internas do CLI do Prisma** (`mysql2`, `deepmerge-ts`). Elas são:
+As dependências que vão para produção estão atualizadas (revisão de 02/12/2026). O `npm audit` ainda aponta um alerta em `effect`, que é dependência interna do **CLI do Prisma** (`@prisma/config`):
 
-- de **desenvolvimento** apenas (não vão para produção);
-- referentes a um driver de **MySQL que este projeto não usa** (usamos PostgreSQL);
-- **sem correção disponível** no momento — `npm audit fix --force` só faria _downgrade_ do Prisma para uma versão mais antiga, que tem o mesmo alerta.
+- o CLI só roda em desenvolvimento e no build (migrations, `prisma generate`), não atende requisição de ninguém;
+- **não há correção compatível** — `npm audit fix --force` faria _downgrade_ do Prisma 7 para o 6, que quebra a configuração do projeto.
 
-Ou seja: é ruído conhecido, não uma falha do nosso código. Vale reavaliar quando o Prisma publicar uma correção.
+Vale reavaliar quando o Prisma publicar uma versão corrigida.
 
 ---
 
@@ -447,7 +449,10 @@ Ou seja: é ruído conhecido, não uma falha do nosso código. Vale reavaliar qu
 
 ## Próximos passos
 
-Ver **[docs/PROXIMOS-PASSOS.md](docs/PROXIMOS-PASSOS.md)** para o detalhamento técnico e a sugestão de divisão de tarefas entre o grupo.
+O roteiro técnico usado para construir os módulos está em **[docs/PROXIMOS-PASSOS.md](docs/PROXIMOS-PASSOS.md)** (hoje concluído). Melhorias que ficaram de fora, de propósito, e estão documentadas:
+
+- **Saldo exato por lote de ingrediente:** hoje a validade de cada compra é estimada (ver `docs/REQUISITOS.md`, §6.2); amarrar cada saída a uma entrada mudaria como a venda dá baixa.
+- **Limite de tentativas de login compartilhado entre instâncias:** a contagem mora na memória de cada função da Vercel; o bloqueio forte fica numa regra do Firewall da Vercel (ver `docs/DEPLOY.md`).
 
 ---
 
