@@ -2,7 +2,7 @@
 
 Sistema de gestão para a **Delícia Doces**, confeitaria com mais de 20 anos de mercado — controle de caixa, estoque em dois níveis (ingredientes e doces prontos), produção e resultado semanal.
 
-Projeto acadêmico da disciplina de **Fábrica de Software**.
+Projeto acadêmico da disciplina de **Fábrica de Software** · no ar em [app-deliciadoces.vercel.app](https://app-deliciadoces.vercel.app) · [equipe](#equipe).
 
 > **Status: em produção.** O levantamento de requisitos com a cliente (Dalila) foi feito em 14/09/2026. Os módulos de caixa, estoque, produção, kardex, fechamento do dia, resumo semanal e equipe estão implementados, testados e no ar (Vercel + Supabase).
 
@@ -459,4 +459,13 @@ O roteiro técnico usado para construir os módulos está em **[docs/PROXIMOS-PA
 ## Equipe
 
 Projeto acadêmico — disciplina de Fábrica de Software.
+
+| Integrante                    | RA      |
+| ----------------------------- | ------- |
+| Gabriel Porto Marques         | 2188063 |
+| Guilherme Victorelli Silveira | 2264338 |
+| Kaique Henrique Alves Mota    | 2312457 |
+
 **Cliente:** Delícia Doces (contato: Dalila).
+
+**Sistema no ar:** [app-deliciadoces.vercel.app](https://app-deliciadoces.vercel.app)
