@@ -1,0 +1,32 @@
+DELÍCIA DOCES — DEMONSTRAÇÃO OFFLINE
+====================================
+
+O sistema completo rodando no seu computador, SEM internet, com os dados
+fictícios da apresentação. Não fala com a produção em hipótese nenhuma.
+Tudo o que você fizer aqui some quando fechar a janela: cada vez que
+abrir, volta aos mesmos dados.
+
+Precisa: Node.js 20 ou mais novo (https://nodejs.org, versão LTS).
+Teste antes de sair de casa, com internet, para ter certeza.
+
+COMO ABRIR
+  Windows:  dois cliques em  "Iniciar demo (Windows).bat"
+  Mac:      botão direito em "Iniciar demo (Mac).command" → Abrir → Abrir
+            (o macOS pede essa confirmação na primeira vez)
+  Qualquer: abra um terminal nesta pasta e rode   node iniciar.mjs
+
+  Uma janela preta abre, e em alguns segundos o navegador abre sozinho em
+  http://localhost:4173  (se não abrir, digite esse endereço).
+
+LOGINS
+  Administradora:  dalila@deliciadoces.com.br   senha: deliciadoces123
+  Funcionária:     ana                           senha: funcionaria123
+
+PARA ENCERRAR
+  Feche a janela preta (ou Ctrl+C nela).
+
+O QUE TEM NOS DADOS
+  16 ingredientes, 8 doces, 3 semanas de vendas (10/11 a 02/12).
+  O dia 02/12 fica aberto para você fazer o "Fechar dia" ao vivo.
+  Morango do amor tem só 5 prontos: bom para mostrar que a venda trava
+  e o estoque nunca fica negativo.

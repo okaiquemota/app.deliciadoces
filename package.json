@@ -28,9 +28,12 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "banner:prints": "node scripts/banner-prints.mjs"
+    "banner:prints": "node scripts/banner-prints.mjs",
+    "demo:offline": "npm run build && node demo-offline/iniciar.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@electric-sql/pglite-socket": "0.3.1",
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
