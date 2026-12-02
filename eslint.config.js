@@ -34,7 +34,7 @@ export default [
 
   // ------------------------------------------------------------- backend
   {
-    files: ['backend/**/*.js', 'api/**/*.mjs', 'scripts/**/*.mjs', '*.js'],
+    files: ['backend/**/*.js', 'api/**/*.mjs', 'scripts/**/*.mjs', 'demo-offline/**/*.mjs', '*.js'],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',
